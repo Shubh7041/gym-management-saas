@@ -2,19 +2,28 @@ export function calculateSubscriptionEndDate(
   startDate: string,
   durationDays: number,
 ): string {
-  const date = new Date(`${startDate}T00:00:00`);
-
-  date.setDate(date.getDate() + durationDays - 1);
-
-  return date.toISOString().split("T")[0];
+  return addCalendarDays(startDate, durationDays - 1);
 }
 
 export function calculateRenewalStartDate(
   previousEndDate: string,
 ): string {
-  const date = new Date(`${previousEndDate}T00:00:00`);
+  const nextDay = addCalendarDays(previousEndDate, 1);
+  const today = getTodayDateString();
+  return nextDay < today ? today : nextDay;
+}
 
-  date.setDate(date.getDate() + 1);
+export function getTodayDateString(): string {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
-  return date.toISOString().split("T")[0];
+function addCalendarDays(dateString: string, days: number): string {
+  const [year, month, day] = dateString.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
 }

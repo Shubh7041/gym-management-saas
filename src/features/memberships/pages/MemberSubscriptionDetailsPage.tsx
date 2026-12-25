@@ -4,7 +4,6 @@ import {
   CalendarDays,
   CheckCircle2,
   CreditCard,
-  Edit3,
   IndianRupee,
   User,
   XCircle,
@@ -19,6 +18,8 @@ import type { Member } from "@/features/members/types/member.types";
 
 import { membershipPlansService } from "../services/membership-plans.service";
 import type { MembershipPlan } from "../types/membership-plan.types";
+import { paymentsService } from "@/features/payments/services/payments.service";
+import type { Payment } from "@/features/payments/types/payment.types";
 
 export default function MemberSubscriptionDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -29,6 +30,7 @@ export default function MemberSubscriptionDetailsPage() {
 
   const [member, setMember] = useState<Member | null>(null);
   const [plan, setPlan] = useState<MembershipPlan | null>(null);
+  const [payment, setPayment] = useState<Payment | null>(null);
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -48,18 +50,20 @@ export default function MemberSubscriptionDetailsPage() {
         const subscriptionData =
           await memberSubscriptionsService.getSubscriptionById(id);
 
-        const [memberData, planData] = await Promise.all([
+        const [memberData, planData, paymentData] = await Promise.all([
           membersService.getMemberById(
             subscriptionData.member_id,
           ),
           membershipPlansService.getPlanById(
             subscriptionData.plan_id,
           ),
+          paymentsService.getPaymentForSubscription(subscriptionData.id),
         ]);
 
         setSubscription(subscriptionData);
         setMember(memberData);
         setPlan(planData);
+        setPayment(paymentData);
       } catch (error) {
         setError(
           error instanceof Error
@@ -263,13 +267,6 @@ export default function MemberSubscriptionDetailsPage() {
             Renew
           </Link>
 
-          <Link
-            to={`/dashboard/subscriptions/${subscription.id}/edit`}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow"
-          >
-            <Edit3 className="h-4 w-4" />
-            Edit Subscription
-          </Link>
         </div>
       </div>
 
@@ -381,6 +378,26 @@ export default function MemberSubscriptionDetailsPage() {
           />
         </div>
       </div>
+
+      {payment && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Payment receipt</p>
+              <p className="mt-1 font-semibold text-slate-900">{payment.receipt_number}</p>
+              <p className="mt-1 text-sm text-slate-500">
+                {payment.payment_method.toUpperCase()} · {payment.transaction_reference ?? "No transaction reference"}
+              </p>
+            </div>
+            <Link
+              to={`/dashboard/payments/${payment.id}`}
+              className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              View receipt
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* ------------------------------------------------------------------ */}
       {/* Plan Snapshot                                                      */}

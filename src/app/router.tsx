@@ -20,6 +20,8 @@ import MemberSubscriptionsPage from "@/features/memberships/pages/MemberSubscrip
 import MemberSubscriptionDetailsPage from "@/features/memberships/pages/MemberSubscriptionDetailsPage";
 import EditMemberSubscriptionPage from "@/features/memberships/pages/EditMemberSubscriptionPage";
 import RenewMemberSubscriptionPage from "@/features/memberships/pages/RenewMemberSubscriptionPage";
+import PaymentsPage from "@/features/payments/pages/PaymentsPage";
+import PaymentDetailsPage from "@/features/payments/pages/PaymentDetailsPage";
 
 export const router = createBrowserRouter([
   {
@@ -106,6 +108,14 @@ export const router = createBrowserRouter([
           {
             path: "subscriptions/:id/renew",
             element: <RenewMemberSubscriptionPage />,
+          },
+          {
+            path: "payments",
+            element: <PaymentsPage />,
+          },
+          {
+            path: "payments/:id",
+            element: <PaymentDetailsPage />,
           },
         ],
       },

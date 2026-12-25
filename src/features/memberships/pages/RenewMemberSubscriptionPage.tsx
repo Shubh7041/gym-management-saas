@@ -22,20 +22,15 @@ import type { MemberSubscriptionFormValues } from "../schemas/member-subscriptio
 import { membersService } from "@/features/members/services/members.service";
 import type { Member } from "@/features/members/types/member.types";
 
-import { useAppStore } from "@/stores/app.store";
+import { paymentsService } from "@/features/payments/services/payments.service";
 
 import {
   calculateRenewalStartDate,
-  calculateSubscriptionEndDate,
 } from "../utils/subscription-date.utils";
 
 export default function RenewMemberSubscriptionPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-
-  const currentTenant = useAppStore(
-    (state) => state.currentTenant,
-  );
 
   const [subscription, setSubscription] =
     useState<MemberSubscription | null>(null);
@@ -97,40 +92,18 @@ export default function RenewMemberSubscriptionPage() {
       return;
     }
 
-    if (!currentTenant) {
-      setError("No active gym selected.");
-      return;
-    }
-
     try {
       setIsSaving(true);
       setError("");
 
-      const hasOverlap =
-        await memberSubscriptionsService.checkSubscriptionOverlap(
-          values.member_id,
-          values.start_date,
-          values.end_date,
-        );
+      const paymentId = await paymentsService.createPendingPayment(
+        values.member_id,
+        values.plan_id,
+        values.start_date,
+        values.payment_method,
+      );
 
-      if (hasOverlap) {
-        setError(
-          "This member already has an active subscription during the selected dates.",
-        );
-        return;
-      }
-
-      await memberSubscriptionsService.createSubscription({
-        tenant_id: currentTenant.id,
-        member_id: values.member_id,
-        plan_id: values.plan_id,
-        start_date: values.start_date,
-        end_date: values.end_date,
-        amount: values.amount,
-        status: "active",
-      });
-
-      navigate(`/dashboard/subscriptions/${subscription.id}`);
+      navigate(`/dashboard/payments?pending=${paymentId}`);
     } catch (error) {
       setError(
         error instanceof Error
@@ -233,20 +206,11 @@ export default function RenewMemberSubscriptionPage() {
     (plan) => plan.id === subscription.plan_id,
   );
 
-  const renewalEndDate = defaultPlan
-    ? calculateSubscriptionEndDate(
-        renewalStartDate,
-        defaultPlan.duration_days,
-      )
-    : "";
-
   const defaultValues: Partial<MemberSubscriptionFormValues> = {
     member_id: subscription.member_id,
     plan_id: defaultPlan?.id ?? "",
     start_date: renewalStartDate,
-    end_date: renewalEndDate,
-    amount: defaultPlan?.price ?? 0,
-    status: "active",
+    payment_method: "cash",
   };
 
   const memberName = `${member.first_name}${
