@@ -41,4 +41,4 @@ USING (
 )
 WITH CHECK (
   has_tenant_access(tenant_id)
-);s
+);

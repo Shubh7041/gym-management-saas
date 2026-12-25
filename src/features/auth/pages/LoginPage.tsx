@@ -46,6 +46,16 @@ export function LoginPage() {
                 Forgot password?
               </Link>
             </div>
+
+            <div className="mt-4 text-center text-sm text-slate-500">
+              New to Gym Management?{" "}
+              <Link
+                to="/signup"
+                className="font-medium text-primary transition-opacity hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-primary/20"
+              >
+                Create an account
+              </Link>
+            </div>
           </div>
 
           {/* Security note */}

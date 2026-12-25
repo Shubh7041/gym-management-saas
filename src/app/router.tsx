@@ -2,6 +2,8 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
+import { SignupPage } from "@/features/auth/pages/SignupPage";
+import { CompleteSignupPage } from "@/features/auth/pages/CompleteSignupPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import MembersPage from "@/features/members/pages/MembersPage";
@@ -20,6 +22,14 @@ import EditMemberSubscriptionPage from "@/features/memberships/pages/EditMemberS
 import RenewMemberSubscriptionPage from "@/features/memberships/pages/RenewMemberSubscriptionPage";
 
 export const router = createBrowserRouter([
+  {
+    path: "/signup",
+    element: <SignupPage />,
+  },
+  {
+    path: "/complete-signup",
+    element: <CompleteSignupPage />,
+  },
   {
     element: <PublicRoute />,
     children: [
