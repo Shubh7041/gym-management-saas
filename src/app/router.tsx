@@ -22,6 +22,7 @@ import EditMemberSubscriptionPage from "@/features/memberships/pages/EditMemberS
 import RenewMemberSubscriptionPage from "@/features/memberships/pages/RenewMemberSubscriptionPage";
 import PaymentsPage from "@/features/payments/pages/PaymentsPage";
 import PaymentDetailsPage from "@/features/payments/pages/PaymentDetailsPage";
+import AttendancePage from "@/features/attendance/pages/AttendancePage";
 
 export const router = createBrowserRouter([
   {
@@ -116,6 +117,10 @@ export const router = createBrowserRouter([
           {
             path: "payments/:id",
             element: <PaymentDetailsPage />,
+          },
+          {
+            path: "attendance",
+            element: <AttendancePage />,
           },
         ],
       },
