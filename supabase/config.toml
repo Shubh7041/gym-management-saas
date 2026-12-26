@@ -1,0 +1,4 @@
+[functions.invite-staff]
+# OPTIONS preflight requests do not carry the user's bearer token.
+# The function validates the JWT itself with supabase.auth.getUser().
+verify_jwt = false

@@ -30,6 +30,11 @@ const navigationItems: NavigationItem[] = [
     icon: Users,
   },
   {
+    label: "Staff",
+    href: "/dashboard/staff",
+    icon: Users,
+  },
+  {
     label: "Membership Plans",
     href: "/dashboard/membership-plans",
     icon: CreditCard,

@@ -23,6 +23,8 @@ import RenewMemberSubscriptionPage from "@/features/memberships/pages/RenewMembe
 import PaymentsPage from "@/features/payments/pages/PaymentsPage";
 import PaymentDetailsPage from "@/features/payments/pages/PaymentDetailsPage";
 import AttendancePage from "@/features/attendance/pages/AttendancePage";
+import StaffPage from "@/features/staff/pages/StaffPage";
+import CompleteStaffInvitePage from "@/features/staff/pages/CompleteStaffInvitePage";
 
 export const router = createBrowserRouter([
   {
@@ -47,6 +49,10 @@ export const router = createBrowserRouter([
     element: <ProtectedRoute />,
     children: [
       {
+        path: "/complete-staff-invite",
+        element: <CompleteStaffInvitePage />,
+      },
+      {
         path: "/dashboard",
         element: <DashboardLayout />,
         children: [
@@ -57,6 +63,10 @@ export const router = createBrowserRouter([
           {
             path: "members",
             element: <MembersPage />,
+          },
+          {
+            path: "staff",
+            element: <StaffPage />,
           },
           {
             path: "members/new",
